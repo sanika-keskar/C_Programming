@@ -2,32 +2,41 @@
 #include<stdio.h>
 #include<stdlib.h>
 
-int LastOcc(int Arr[], int iLength, int iNo)
+int Difference(int Arr[], int iLength)
 {
     int iCnt = 0;
-    int iIndex = -1;
+    int iMax = Arr[0];
+    int iMin = Arr[0];
 
     for(iCnt = 0; iCnt < iLength; iCnt++)
     {
-        if(Arr[iCnt] == iNo)
+        if(Arr[iCnt] > iMax)
         {
-            iIndex = iCnt;
+            iMax = Arr[iCnt];
+        }
+
+        if(Arr[iCnt] < iMin)
+        {
+            iMin = Arr[iCnt];
         }
     }
 
-    return iIndex;
+    return (iMax - iMin);
 }
 
 int main()
 {
-    int iSize = 0, iRet = 0, iCnt = 0, iValue = 0;
+    int iSize = 0, iRet = 0, iCnt = 0;
     int *p = NULL;
 
     printf("Enter number of elements: ");
     scanf("%d", &iSize);
 
-    printf("Enter the number: ");
-    scanf("%d", &iValue);
+    if(iSize <= 0)
+    {
+        printf("Invalid number of elements");
+        return -1;
+    }
 
     p = (int *)malloc(iSize * sizeof(int));
 
@@ -45,18 +54,13 @@ int main()
         scanf("%d", &p[iCnt]);
     }
 
-    iRet = LastOcc(p, iSize, iValue);
+    iRet = Difference(p, iSize);
 
-    if(iRet == -1)
-    {
-        printf("There is no such number\n");
-    }
-    else
-    {
-        printf("Last occurrence of number is %d\n", iRet);
-    }
+    printf("Difference is %d\n", iRet);
 
     free(p);
 
     return EXIT_SUCCESS;
 }
+
+
