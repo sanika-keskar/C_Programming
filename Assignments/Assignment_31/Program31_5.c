@@ -2,36 +2,52 @@
 #include<stdio.h>
 #include<stdlib.h>
 
-int Product(int Arr[], int iLength)
+void DigitsSum(int Arr[], int iLength)
 {
     int iCnt = 0;
-    int iProduct = 1;
-    int iFlag = 0;
+    int iNo = 0;
+    int iDigit = 0;
+    int iSum = 0;
+
+    printf("Summation of digits:\n");
 
     for(iCnt = 0; iCnt < iLength; iCnt++)
     {
-        if(Arr[iCnt] % 2 != 0)
+        iNo = Arr[iCnt];
+
+        if(iNo < 0)
         {
-            iProduct = iProduct * Arr[iCnt];
-            iFlag = 1;
+            iNo = -iNo;
         }
+
+        iSum = 0;
+
+        while(iNo != 0)
+        {
+            iDigit = iNo % 10;
+            iSum = iSum + iDigit;
+            iNo = iNo / 10;
+        }
+
+        printf("%d ", iSum);
     }
 
-    if(iFlag == 0)
-    {
-        return 0;
-    }
-
-    return iProduct;
+    printf("\n");
 }
 
 int main()
 {
-    int iSize = 0, iRet = 0, iCnt = 0;
+    int iSize = 0, iCnt = 0;
     int *p = NULL;
 
     printf("Enter number of elements: ");
     scanf("%d", &iSize);
+
+    if(iSize <= 0)
+    {
+        printf("Invalid number of elements");
+        return -1;
+    }
 
     p = (int *)malloc(iSize * sizeof(int));
 
@@ -49,9 +65,7 @@ int main()
         scanf("%d", &p[iCnt]);
     }
 
-    iRet = Product(p, iSize);
-
-    printf("Product is %d\n", iRet);
+    DigitsSum(p, iSize);
 
     free(p);
 
