@@ -2,15 +2,31 @@
 #include<stdio.h>
 #include<stdlib.h>
 
-void Range(int Arr[], int iLength, int iStart, int iEnd)
+void Digits(int Arr[], int iLength)
 {
     int iCnt = 0;
+    int iNo = 0;
+    int iCount = 0;
 
-    printf("Numbers in given range are:\n");
+    printf("Numbers containing 3 digits are:\n");
 
     for(iCnt = 0; iCnt < iLength; iCnt++)
     {
-        if((Arr[iCnt] >= iStart) && (Arr[iCnt] <= iEnd))
+        iNo = Arr[iCnt];
+        iCount = 0;
+
+        if(iNo < 0)
+        {
+            iNo = -iNo;
+        }
+
+        while(iNo != 0)
+        {
+            iCount++;
+            iNo = iNo / 10;
+        }
+
+        if(iCount == 3)
         {
             printf("%d ", Arr[iCnt]);
         }
@@ -22,17 +38,16 @@ void Range(int Arr[], int iLength, int iStart, int iEnd)
 int main()
 {
     int iSize = 0, iCnt = 0;
-    int iValue1 = 0, iValue2 = 0;
     int *p = NULL;
 
     printf("Enter number of elements: ");
     scanf("%d", &iSize);
 
-    printf("Enter the starting point: ");
-    scanf("%d", &iValue1);
-
-    printf("Enter the ending point: ");
-    scanf("%d", &iValue2);
+    if(iSize <= 0)
+    {
+        printf("Invalid number of elements");
+        return -1;
+    }
 
     p = (int *)malloc(iSize * sizeof(int));
 
@@ -50,7 +65,7 @@ int main()
         scanf("%d", &p[iCnt]);
     }
 
-    Range(p, iSize, iValue1, iValue2);
+    Digits(p, iSize);
 
     free(p);
 
