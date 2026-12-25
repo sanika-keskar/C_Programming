@@ -19,11 +19,11 @@ Concepts Covered
 - Product and minimum/maximum digit calculations
 - Loops, conditional statements, and user-defined functions
 
-Language
+Language :- 
 C Programming
 
-Author
+Author :-
 Keskar Sanika Subhash
 
-Date
+Date :- 
 25/12/2026
